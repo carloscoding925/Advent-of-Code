@@ -8,7 +8,7 @@ fn main() {
 }
 
 fn process_data() -> Vec<(i32, i32)> {
-    let file_path = "input.txt";
+    let file_path = "../../Inputs/DayOne.txt";
     let input = fs::read_to_string(file_path).expect("File does not exist");
 
     let numbers: Vec<i32> = input.lines().filter_map(|line| line.trim().parse().ok()).collect();
