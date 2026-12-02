@@ -1,6 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 public class DayOne {
@@ -30,9 +30,19 @@ public class DayOne {
 
     private static void partOne() {
         int[] fileInts = fileHelper();
+        HashMap<Integer, Integer> countMap = new HashMap<>();
+
+        for (int num : fileInts) {
+            countMap.put(num, countMap.getOrDefault(num, 0) + 1);
+        }
     }
 
     private static void partTwo() {
         int[] fileInts = fileHelper();
+        HashMap<Integer, Integer> countMap = new HashMap<>();
+
+        for (int num : fileInts) {
+            countMap.put(num, countMap.getOrDefault(num, 0) + 1);
+        }
     }
 }
