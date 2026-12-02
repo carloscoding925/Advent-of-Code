@@ -6,6 +6,7 @@ target/
 
 # IDE Files
 .vscode/
+.zed/
 
 # Mac Files
 .DS_Store
