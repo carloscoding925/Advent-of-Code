@@ -1,6 +1,9 @@
 # Java Compiled Files
 *.class
 
+# Rust Compiled Files
+target/
+
 # IDE Files
 .vscode/
 
