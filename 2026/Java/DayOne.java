@@ -1,5 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -35,6 +36,16 @@ public class DayOne {
         for (int num : fileInts) {
             countMap.put(num, countMap.getOrDefault(num, 0) + 1);
         }
+
+        List<Integer> sorted = new ArrayList<>(countMap.keySet());
+        sorted.sort((a, b) -> countMap.get(b) - countMap.get(a));
+
+        long result = 1;
+        for (int i = 0; i < 3; i++) {
+            result = result * sorted.get(i);
+        }
+
+        System.out.println("Part 1 Result: " + result);
     }
 
     private static void partTwo() {
@@ -44,5 +55,15 @@ public class DayOne {
         for (int num : fileInts) {
             countMap.put(num, countMap.getOrDefault(num, 0) + 1);
         }
+
+        List<Integer> sorted = new ArrayList<>(countMap.keySet());
+        sorted.sort((a, b) -> countMap.get(a) - countMap.get(b));
+
+        long result = 1;
+        for (int i = 0; i < 3; i++) {
+            result = result * sorted.get(i);
+        }
+
+        System.out.println("Part 2 Result: " + result);
     }
 }
