@@ -25,7 +25,28 @@ fn part_1() {
 }
 
 fn part_2() {
+    let file_path: &str = "../../Inputs/DayTwo.txt";
+    let content: String = fs::read_to_string(file_path).expect("File does not exist");
+    let input = content.trim();
 
+    let mut counts: [i32; 6] = [0; 6];
+    let colors: &str = "roygbv";
+
+    for c in input.chars() {
+        let i = colors.find(c).expect("Invalid color");
+        counts[i] = counts[i] + 1;
+    }
+
+    let mut pos = 0;
+    let mut total = 0;
+
+    while let Some(dist) = (1..=6).rev().find(|d| counts[(pos + d) % 6] > 0) {
+        pos = (pos + dist) % 6;
+        counts[pos] = counts[pos] - 1;
+        total = total + dist;
+    }
+
+    println!("Total Distance: {total}");
 }
 
 struct Distance {
