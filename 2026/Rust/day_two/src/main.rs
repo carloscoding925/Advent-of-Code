@@ -9,7 +9,8 @@ fn main() {
 
 fn part_1() {
     let file_path: &str = "../../Inputs/DayTwo.txt";
-    let input: String = fs::read_to_string(file_path).expect("File does not exist");
+    let content: String = fs::read_to_string(file_path).expect("File does not exist");
+    let input = content.trim();
 
     let mut dist_char: char = 'r';
     let mut total_dist: i128 = 0;
