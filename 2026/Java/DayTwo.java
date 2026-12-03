@@ -39,8 +39,6 @@ public class DayTwo {
             calc = calc + 6;
         }
 
-        System.out.println("Distance between " + current + " and " + next + " is: " + calc);
-
         return calc;
     }
 
