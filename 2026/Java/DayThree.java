@@ -45,10 +45,11 @@ public class DayThree {
             return 0;
         }
 
-        int distance = 1;
         int numSquares = 0;
 
         for (int i = col + 1; i < MAX_WIDTH_SIZE; i++) {
+            int distance = i - col;
+
             if (grid.get(row).charAt(i) == '#') {
                 if (row + distance >= MAX_HEIGHT_SIZE || col + distance >= MAX_WIDTH_SIZE) {
                     return numSquares;
