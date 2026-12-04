@@ -1,7 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 
 public class DayFour {
@@ -10,6 +9,7 @@ public class DayFour {
 
         List<String> input = fileHelper();
         partOne(input);
+        partTwo(input);
     }
 
     private static List<String> fileHelper() {
@@ -32,6 +32,21 @@ public class DayFour {
         }
 
         System.out.println("Minimum required instructions: " + totalInstructionsNum);
+    }
+
+    private static void partTwo(List<String> barcodes) {
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < barcodes.size(); i++) {
+            String next = barcodes.get(i).trim();
+            sb.append(next);
+        }
+
+        String longCode = sb.toString();
+
+        int result = solveBarcode(longCode);
+
+        System.out.println("Minimum required instructions: " + result);
     }
 
     private static int solveBarcode(String code) {
