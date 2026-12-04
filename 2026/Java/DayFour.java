@@ -1,5 +1,7 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 
 public class DayFour {
@@ -23,6 +25,41 @@ public class DayFour {
     }
 
     private static void partOne(List<String> barcodes) {
+        int totalInstructionsNum = 0;
 
+        for (String code : barcodes) {
+            totalInstructionsNum = totalInstructionsNum + solveBarcode(code);
+        }
+
+        System.out.println("Minimum required instructions: " + totalInstructionsNum);
+    }
+
+    private static int solveBarcode(String code) {
+        for (int size = 1; size <= code.length(); size++) {
+            char[] substring = new char[size];
+            Arrays.fill(substring, '?');
+
+            boolean isEqual = true;
+            for (int i = 0; i < code.length() && isEqual; i++) {
+                char c = code.charAt(i);
+
+                if (c == '?') {
+                    continue;
+                }
+
+                if (substring[i % size] == '?') {
+                    substring[i % size] = c;
+                }
+                else if (substring[i % size] != c) {
+                    isEqual = false;
+                }
+            }
+
+            if (isEqual) {
+                return substring.length;
+            }
+        }
+
+        return 0;
     }
 }
